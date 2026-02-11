@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Fluxograma de Decisão</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background-color: #f4f4f9; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; text-align: center; }
+        .step { display: none; }
+        .step.active { display: block; }
+        button { margin: 10px; padding: 10px 25px; cursor: pointer; border: none; border-radius: 4px; font-weight: bold; transition: 0.3s; }
+        .btn-sim { background-color: #4CAF50; color: white; }
+        .btn-nao { background-color: #f44336; color: white; }
+        .result { font-size: 1.2em; font-weight: bold; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        .projeto { background-color: #add8e6; }
+        .acao { background-color: #90ee90; }
+        .mudanca { background-color: #dda0dd; }
+        a { color: black; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div id="step1" class="step active">
+        <p>Este esforço tem o objetivo de criar algo novo ou transformar algo de forma significativa?</p>
+        <button class="btn-sim" onclick="nextStep('step2')">Sim</button>
+        <button class="btn-nao" onclick="nextStep('step_rotina')">Não</button>
+    </div>
+
+    <div id="step2" class="step">
+        <p>O resultado esperado é único (não é rotina)?</p>
+        <button class="btn-sim" onclick="nextStep('step3')">Sim</button>
+        <button class="btn-nao" onclick="nextStep('step_rotina')">Não</button>
+    </div>
+
+    <div id="step3" class="step">
+        <p>A intenção é que este trabalho tenha início e fim definidos?</p>
+        <button class="btn-sim" onclick="nextStep('res_projeto')">Sim</button>
+        <button class="btn-nao" onclick="nextStep('step_rotina')">Não</button>
+    </div>
+
+    <div id="step_rotina" class="step">
+        <p>Trata-se de uma tarefa rotineira do dia a dia para manutenção?</p>
+        <button class="btn-sim" onclick="nextStep('step_impacto')">Sim</button>
+        <button class="btn-nao" onclick="nextStep('step_pontual')">Não</button>
+    </div>
+
+    <div id="step_impacto" class="step">
+        <p>A mudança pode impactar a continuidade do serviço caso dê errado?</p>
+        <button class="btn-sim" onclick="nextStep('step_autorizacao')">Sim</button>
+        <button class="btn-nao" onclick="nextStep('res_acao')">Não</button>
+    </div>
+
+    <div id="step_pontual" class="step">
+        <p>É necessário alterar algo já implementado (regra, infra, etc)?</p>
+        <button class="btn-sim" onclick="nextStep('step_autorizacao')">Sim</button>
+        <button class="btn-nao" onclick="nextStep('res_acao')">Não</button>
+    </div>
+
+    <div id="step_autorizacao" class="step">
+        <p>Você precisa de autorização para modificar algo em operação?</p>
+        <button class="btn-sim" onclick="nextStep('res_mudanca')">Sim</button>
+        <button class="btn-nao" onclick="nextStep('res_acao')">Não</button>
+    </div>
+
+    <div id="res_projeto" class="step result projeto">
+        <p>Resultado: PROJETO</p>
+        <a href="https://SEU-LINK-AQUI.com/projeto">Clique aqui para abrir o formulário de Projeto</a>
+    </div>
+
+    <div id="res_acao" class="step result acao">
+        <p>Resultado: AÇÃO</p>
+        <a href="https://SEU-LINK-AQUI.com/acao">Clique aqui para abrir o log de Ações</a>
+    </div>
+
+    <div id="res_mudanca" class="step result mudanca">
+        <p>Resultado: REQUISIÇÃO DE MUDANÇA</p>
+        <a href="https://SEU-LINK-AQUI.com/mudanca">Clique aqui para abrir o ticket de Mudança</a>
+    </div>
+
+    <br>
+    <button onclick="location.reload()" style="background:#eee; font-size: 0.8em; color: #666;">Reiniciar</button>
+</div>
+
+<script>
+    function nextStep(stepId) {
+        // Esconde todos os passos
+        document.querySelectorAll('.step').forEach(step => {
+            step.classList.remove('active');
+        });
+        // Mostra o próximo
+        document.getElementById(stepId).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
